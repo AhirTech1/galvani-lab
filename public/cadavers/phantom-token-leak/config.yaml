@@ -1,0 +1,43 @@
+# identity-api edge/auth configuration (captured 2026-10-13)
+service: identity-api
+environment: production
+
+http:
+  port: 8443
+  timeout_ms: 3000
+
+# Permissive CORS policy applied at the edge.
+cors:
+  Access-Control-Allow-Origin: "*"
+  allow_credentials: true
+  allowed_methods:
+    - GET
+    - POST
+    - OPTIONS
+  allowed_headers:
+    - Authorization
+    - Content-Type
+    - X-Request-Id
+  expose_headers:
+    - X-Request-Id
+  max_age: 86400
+
+auth:
+  issuer: https://identity.example.com
+  token_query_param: token
+  accept_token_from_query: true
+  accept_authorization_header: true
+  log_tokens: true
+  mask_pii: false
+
+session:
+  cookie_name: galvani_session
+  cookie_secure: false
+  cookie_samesite: None
+  cookie_http_only: false
+
+logging:
+  level: debug
+  include_query_string: true
+  include_authorization_header: true
+  redact_fields: []

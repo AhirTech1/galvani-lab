@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "cadavers": [
+    {
+      "id": "black-friday-collapse",
+      "name": "Black Friday Collapse",
+      "description": "A Black Friday traffic spike exhausts a three-connection Postgres pool while an N+1 order-items query storm pushes checkout past the 1500ms edge timeout. The HAR shows a clean cascade from 200s to 504s; server logs show pool waits, slow SELECTs, and 504s sharing x-request-id values.",
+      "severity": "critical",
+      "tags": [
+        "postgres",
+        "connection-pool",
+        "n+1",
+        "checkout",
+        "504",
+        "latency"
+      ],
+      "rootCause": "database.pool_size=3 with order_items_eager_load=false; each checkout runs 25+ serial SELECTs while holding a scarce connection, so the pool saturates and the 1500ms timeout fires.",
+      "window": {
+        "startEpochMs": 1795785290000,
+        "endEpochMs": 1795785328000,
+        "durationSeconds": 38
+      },
+      "files": {
+        "har": "/cadavers/black-friday-collapse/browser.har",
+        "logs": "/cadavers/black-friday-collapse/server.jsonl",
+        "config": "/cadavers/black-friday-collapse/config.yaml"
+      }
+    },
+    {
+      "id": "phantom-token-leak",
+      "name": "Phantom Token Leak",
+      "description": "A fake admin JWT rides along in ?token= query parameters and Authorization headers, leaks into analytics referrers, and is printed unmasked in server logs while a wildcard CORS policy with credentials produces 403s for hostile origins.",
+      "severity": "high",
+      "tags": [
+        "jwt",
+        "pii",
+        "cors",
+        "token-leak",
+        "credentials",
+        "403"
+      ],
+      "rootCause": "auth.accept_token_from_query=true and logging.log_tokens=true expose bearer tokens; cors.Access-Control-Allow-Origin=\"*\" combined with allow_credentials=true is an invalid credentialed CORS policy.",
+      "window": {
+        "startEpochMs": 1791883330000,
+        "endEpochMs": 1791883366000,
+        "durationSeconds": 36
+      },
+      "files": {
+        "har": "/cadavers/phantom-token-leak/browser.har",
+        "logs": "/cadavers/phantom-token-leak/server.jsonl",
+        "config": "/cadavers/phantom-token-leak/config.yaml"
+      }
+    },
+    {
+      "id": "retry-storm",
+      "name": "Retry Storm",
+      "description": "A checkout client polls /api/inventory every 250ms with retry_backoff=none and max_retries=50. It ignores Retry-After headers, turning 429 rate limiting into a self-inflicted retry storm that ends in a 503 collapse.",
+      "severity": "critical",
+      "tags": [
+        "retry-storm",
+        "rate-limit",
+        "429",
+        "503",
+        "resilience",
+        "backoff"
+      ],
+      "rootCause": "client.retry_backoff=\"none\" with max_retries=50 and respect_retry_after=false causes immediate retry amplification; the rate limiter sheds load until the inventory upstream circuit breaker opens.",
+      "window": {
+        "startEpochMs": 1796141100000,
+        "endEpochMs": 1796141135000,
+        "durationSeconds": 35
+      },
+      "files": {
+        "har": "/cadavers/retry-storm/browser.har",
+        "logs": "/cadavers/retry-storm/server.jsonl",
+        "config": "/cadavers/retry-storm/config.yaml"
+      }
+    }
+  ]
+}

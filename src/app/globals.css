@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #f4f1ea;
+  --specimen: #faf8f3;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --crimson: #b91c1c;
+  --brass: #a16207;
+  --crt: #0b120e;
+  --phosphor: #34d399;
+  --tachycardia: #d97706;
+}
+
+@theme inline {
+  --color-parchment: var(--parchment);
+  --color-specimen: var(--specimen);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-crimson: var(--crimson);
+  --color-brass: var(--brass);
+  --color-crt: var(--crt);
+  --color-phosphor: var(--phosphor);
+  --color-tachycardia: var(--tachycardia);
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), "Courier New", ui-monospace, monospace;
+}
+
+html {
+  background: var(--parchment);
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-mono), "Courier New", ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--specimen);
+}
+
+/* Archival scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-muted) var(--parchment);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--parchment);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--ink-muted);
+  border: 2px solid var(--parchment);
+}
+
+input[type="range"] {
+  accent-color: var(--brass);
+}
+
+/* Brass "awaiting spark" cue for the REANIMATE knife switch. */
+@keyframes galvani-brass-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(161, 98, 7, 0.55),
+      0 0 18px rgba(161, 98, 7, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(161, 98, 7, 0),
+      0 0 30px rgba(161, 98, 7, 0.55);
+  }
+}
+
+.galvani-cue {
+  animation: galvani-brass-pulse 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galvani-cue {
+    animation: none;
+  }
+}
+
+/* React Flow: keep the anatomical graph sharp and archival. */
+.react-flow__controls button {
+  border-radius: 0 !important;
+  background: var(--specimen) !important;
+  border-bottom: 1px solid var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+}
+
+.react-flow__edge.animated path {
+  stroke-dasharray: 6 4;
+}
+
+/* --------------------------------------------------------------------------
+   Tactile mechanical motion — all timing uses the GALVANI spring curve.
+   -------------------------------------------------------------------------- */
+:root {
+  --galvani-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.galvanic-lever {
+  transition: transform 300ms var(--galvani-ease);
+}
+
+.galvanic-live-glow {
+  box-shadow:
+    inset 0 0 30px rgba(161, 98, 7, 0.35),
+    0 0 28px rgba(161, 98, 7, 0.45);
+}
+
+@keyframes galvani-arc-flash {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.1);
+  }
+}
+
+.galvanic-arc {
+  animation: galvani-arc-flash 360ms var(--galvani-ease) both;
+}
+
+@keyframes galvani-spotlight-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(161, 98, 7, 0.45),
+      0 0 12px rgba(161, 98, 7, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(161, 98, 7, 0.18),
+      0 0 24px rgba(161, 98, 7, 0.5);
+  }
+}
+
+.galvani-spotlight-breathe {
+  animation: galvani-spotlight-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes galvani-tour-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tour-slide-x, 8px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.galvani-tour-card-step {
+  animation: galvani-tour-step-in 320ms var(--galvani-ease) both;
+}
+
+.galvani-progress-fill {
+  transition: width 320ms var(--galvani-ease);
+}
+
+@keyframes galvani-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.galvani-stagger-in {
+  animation: galvani-stagger-in 260ms var(--galvani-ease) both;
+}
+
+@keyframes galvani-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.galvani-tab-panel {
+  animation: galvani-tab-in 260ms var(--galvani-ease) both;
+}
+
+@keyframes galvani-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes galvani-modal-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes galvani-modal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes galvani-modal-scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.galvani-modal-backdrop {
+  animation: galvani-modal-fade-in 220ms var(--galvani-ease) both;
+}
+
+.galvani-modal-backdrop.is-closing {
+  animation: galvani-modal-fade-out 200ms var(--galvani-ease) both;
+}
+
+.galvani-modal-panel {
+  animation: galvani-modal-scale-in 240ms var(--galvani-ease) both;
+}
+
+.galvani-modal-panel.is-closing {
+  animation: galvani-modal-scale-out 200ms var(--galvani-ease) both;
+}
+
+@keyframes galvani-focus-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(161, 98, 7, 0.75);
+  }
+  45% {
+    box-shadow:
+      0 0 0 5px rgba(161, 98, 7, 0.35),
+      0 0 28px rgba(161, 98, 7, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(161, 98, 7, 0);
+  }
+}
+
+@keyframes galvani-focus-flash-crimson {
+  0% {
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.75);
+  }
+  45% {
+    box-shadow:
+      0 0 0 5px rgba(185, 28, 28, 0.35),
+      0 0 28px rgba(185, 28, 28, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0);
+  }
+}
+
+.galvani-focus-flash {
+  animation: galvani-focus-flash 900ms var(--galvani-ease) both;
+}
+
+.galvani-focus-flash-crimson {
+  animation: galvani-focus-flash-crimson 900ms var(--galvani-ease) both;
+}
+
+@keyframes galvani-crt-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8);
+  }
+  45% {
+    box-shadow:
+      inset 0 0 50px rgba(0, 0, 0, 0.8),
+      0 0 26px rgba(185, 28, 28, 0.55);
+  }
+}
+
+.galvani-crt-pulse {
+  animation: galvani-crt-pulse 900ms var(--galvani-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "pbt-guardrail",
+      "description": "Run Vitest unit and fast-check property tests after parser or engine edits",
+      "trigger": "PostFileSave",
+      "matcher": "src/(parsers|engine)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

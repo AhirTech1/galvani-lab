@@ -1,0 +1,33 @@
+# checkout-api production configuration (captured 2026-11-27)
+service: checkout-api
+environment: production
+region: us-east-1
+
+database:
+  host: postgres-primary.internal
+  port: 5432
+  name: storefront
+  user: checkout_app
+  ssl_mode: require
+  # Sized for a quiet Tuesday, not Black Friday.
+  pool_size: 3
+  max_overflow: 0
+  pool_timeout_ms: 1500
+  statement_timeout_ms: 1200
+
+http:
+  timeout_ms: 1500
+  connect_timeout_ms: 250
+  keep_alive: true
+  max_connections: 512
+
+checkout:
+  reserve_inventory_sync: true
+  payment_capture: immediate
+  order_items_eager_load: false
+  max_items_per_order: 25
+
+logging:
+  level: info
+  include_query_timings: true
+  slow_query_threshold_ms: 100

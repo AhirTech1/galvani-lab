@@ -1,0 +1,45 @@
+# inventory client + edge rate-limit configuration (captured 2026-12-01)
+service: inventory-api
+environment: production
+
+client:
+  endpoint: /api/inventory
+  timeout_ms: 2000
+  # No delay between retries: the client retries as fast as the network allows.
+  retry_backoff: "none"
+  max_retries: 50
+  retry_delay_ms: 0
+  jitter: false
+  respect_retry_after: false
+  retry_on_status:
+    - 429
+    - 500
+    - 502
+    - 503
+    - 504
+
+polling:
+  enabled: true
+  interval_ms: 250
+  concurrent_requests: 8
+  deduplicate_inflight: false
+
+rate_limiter:
+  enabled: true
+  algorithm: token_bucket
+  requests_per_second: 20
+  burst: 10
+  action: reject
+  retry_after_seconds: 1
+
+upstream:
+  connect_timeout_ms: 200
+  max_connections: 64
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 10
+    open_duration_ms: 30000
+
+logging:
+  level: debug
+  log_rate_limit_events: true
